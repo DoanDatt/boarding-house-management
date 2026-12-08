@@ -1,5 +1,6 @@
 import { config } from 'dotenv';
 import { z } from 'zod';
+import type ms from 'ms';
 
 // 1. Nạp file .env vào process.env
 config({ path: '.env' });
@@ -10,9 +11,15 @@ const configSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
   ACCESS_TOKEN_SECRET: z.string().min(32),
-  ACCESS_TOKEN_EXPIRES_IN: z.string(),
+  ACCESS_TOKEN_EXPIRES_IN: z
+    .string()
+    .regex(/^\d+[smhd]$/)
+    .transform((v) => v as ms.StringValue),
   REFRESH_TOKEN_SECRET: z.string().min(32),
-  REFRESH_TOKEN_EXPIRES_IN: z.string(),
+  REFRESH_TOKEN_EXPIRES_IN: z
+    .string()
+    .regex(/^\d+[smhd]$/)
+    .transform((v) => v as ms.StringValue),
   ADMIN_NAME: z.string().min(1),
   ADMIN_EMAIL: z.email(),
   ADMIN_PASSWORD: z.string().min(8),

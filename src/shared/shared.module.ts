@@ -1,11 +1,18 @@
 import { Global, Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { HashingService } from './services/hashing.service';
 import { PrismaService } from './services/prisma.service';
+import { TokenService } from './services/token.service';
 
-// @Global: các module khác dùng PrismaService mà không cần import SharedModule lại
+const sharedServices = [PrismaService, HashingService, TokenService];
+
+// @Global: các module khác dùng các service này mà không cần import SharedModule lại
 @Global()
 @Module({
-  providers: [PrismaService],
-  // Phải export thì module khác mới inject được PrismaService
-  exports: [PrismaService],
+  // JwtModule không cấu hình chung: mỗi lần ký/verify TokenService tự truyền secret
+  imports: [JwtModule],
+  providers: sharedServices,
+  // Phải export thì module khác mới inject được
+  exports: sharedServices,
 })
 export class SharedModule {}
