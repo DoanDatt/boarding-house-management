@@ -13,6 +13,10 @@ const configSchema = z.object({
   ACCESS_TOKEN_EXPIRES_IN: z.string(),
   REFRESH_TOKEN_SECRET: z.string().min(32),
   REFRESH_TOKEN_EXPIRES_IN: z.string(),
+  ADMIN_NAME: z.string().min(1),
+  ADMIN_EMAIL: z.email(),
+  ADMIN_PASSWORD: z.string().min(8),
+  ADMIN_PHONE_NUMBER: z.string().min(10),
 });
 
 // 3. Kiểm tra. Thiếu hoặc sai thì báo lỗi rõ ràng rồi dừng app ngay
