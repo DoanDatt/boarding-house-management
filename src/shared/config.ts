@@ -9,6 +9,10 @@ const configSchema = z.object({
   // process.env luôn là string, nên dùng coerce để ép sang number
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1),
+  ACCESS_TOKEN_SECRET: z.string().min(32),
+  ACCESS_TOKEN_EXPIRES_IN: z.string(),
+  REFRESH_TOKEN_SECRET: z.string().min(32),
+  REFRESH_TOKEN_EXPIRES_IN: z.string(),
 });
 
 // 3. Kiểm tra. Thiếu hoặc sai thì báo lỗi rõ ràng rồi dừng app ngay
