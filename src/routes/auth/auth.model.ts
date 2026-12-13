@@ -17,3 +17,11 @@ export const RegisterBodySchema = z
   }); //body co truong la (vd: roleId) thi bao loi, khong cho tu chon role;
 
 export type RegisterBodyType = z.infer<typeof RegisterBodySchema>;
+
+export const LoginBodySchema = z
+  .object({
+    email: z.email(),
+    password: z.string().min(1),
+  })
+  .strict();
+export type LoginBodyType = z.infer<typeof LoginBodySchema>;
